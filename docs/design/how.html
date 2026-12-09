@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 760px; overflow: hidden; }
+  body {
+    font-family: 'Inter', sans-serif; color: #e2e8f0; position: relative;
+    background:
+      radial-gradient(700px 400px at 50% 55%, rgba(37,99,235,.22), transparent 70%),
+      radial-gradient(500px 300px at 12% 80%, rgba(139,92,246,.18), transparent 70%),
+      radial-gradient(500px 300px at 88% 80%, rgba(16,185,129,.14), transparent 70%),
+      linear-gradient(180deg, #060a16, #0b1120 60%, #0a0a1f);
+  }
+  .head { position: absolute; top: 48px; width: 100%; text-align: center; }
+  .head small { font-size: 14px; letter-spacing: 5px; color: #60a5fa; font-weight: 700; }
+  .head h2 { margin-top: 10px; font-family: 'Inter Display','Inter'; font-size: 44px; font-weight: 800; letter-spacing: -1px;
+    background: linear-gradient(90deg,#fff,#c7d2fe); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .col { position: absolute; top: 170px; width: 420px; height: 560px; }
+  .c1 { left: 90px; } .c2 { left: 590px; } .c3 { left: 1090px; }
+
+  /* isometric platform */
+  .plat { position: absolute; left: 90px; top: 180px; width: 240px; height: 240px;
+    transform: rotateX(60deg) rotateZ(45deg); border-radius: 22px; }
+  .p1 { background: linear-gradient(135deg,#1e3a8a,#0f172a); box-shadow: 0 0 0 1px #3b82f6aa, 1px 1px 0 #1d4ed8, 2px 2px 0 #1d4ed8, 3px 3px 0 #1e40af, 4px 4px 0 #1e40af, 5px 5px 0 #1e3a8a, 6px 6px 0 #1e3a8a, 7px 7px 0 #172554, 8px 8px 0 #172554, 9px 9px 0 #172554, 10px 10px 0 #172554, 11px 11px 0 #172554, 12px 12px 0 #172554, 30px 30px 60px rgba(0,0,0,.6), 0 0 80px rgba(59,130,246,.35); }
+  .p2 { background: linear-gradient(135deg,#4c1d95,#0f172a); box-shadow: 0 0 0 1px #a78bfaaa, 1px 1px 0 #7c3aed, 2px 2px 0 #7c3aed, 3px 3px 0 #6d28d9, 4px 4px 0 #6d28d9, 5px 5px 0 #5b21b6, 6px 6px 0 #5b21b6, 7px 7px 0 #4c1d95, 8px 8px 0 #4c1d95, 9px 9px 0 #3b0764, 10px 10px 0 #3b0764, 11px 11px 0 #3b0764, 12px 12px 0 #3b0764, 30px 30px 60px rgba(0,0,0,.6), 0 0 80px rgba(139,92,246,.35); }
+  .p3 { background: linear-gradient(135deg,#065f46,#0f172a); box-shadow: 0 0 0 1px #34d399aa, 1px 1px 0 #059669, 2px 2px 0 #059669, 3px 3px 0 #047857, 4px 4px 0 #047857, 5px 5px 0 #065f46, 6px 6px 0 #065f46, 7px 7px 0 #064e3b, 8px 8px 0 #064e3b, 9px 9px 0 #022c22, 10px 10px 0 #022c22, 11px 11px 0 #022c22, 12px 12px 0 #022c22, 30px 30px 60px rgba(0,0,0,.6), 0 0 80px rgba(16,185,129,.3); }
+  .plat::before { content:""; position:absolute; inset:18px; border-radius:14px;
+    background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 25px 25px; }
+  .scene3d { position: absolute; inset: 0; perspective: 2000px; }
+
+  .num { position: absolute; left: 186px; top: 70px; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    font-weight: 800; font-size: 22px; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+  .n1 { background: linear-gradient(135deg,#2563eb,#60a5fa); }
+  .n2 { background: linear-gradient(135deg,#7c3aed,#c084fc); }
+  .n3 { background: linear-gradient(135deg,#059669,#34d399); }
+
+  .label { position: absolute; top: 420px; width: 100%; text-align: center; }
+  .label h3 { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -.3px; }
+  .label p { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #94a3b8; }
+  .label p b { color: #cbd5e1; font-weight: 600; }
+
+  /* objects */
+  .obj { position: absolute; left: 0; right: 0; top: 150px; height: 260px; }
+  /* PDF stack */
+  .pdfs { position: absolute; left: 140px; top: 105px; transform: rotateX(58deg) rotateZ(-38deg); transform-style: preserve-3d; }
+  .pdf { position: absolute; width: 120px; height: 155px; border-radius: 9px; background: linear-gradient(160deg,#f8fafc,#cbd5e1);
+    box-shadow: 0 2px 0 #94a3b8, 0 4px 0 #7c8ba1, 0 24px 30px rgba(0,0,0,.5); padding: 13px 12px; }
+  .pdf .tag { display:inline-block; font-size:10px; font-weight:800; color:#fff; background:#ef4444; padding:3px 6px; border-radius:4px; }
+  .pdf .ln { height:5px; border-radius:3px; background:#94a3b8; margin-top:8px; opacity:.55; }
+  .pdf .ln.s { width:60%; } .pdf .ln.h { background:#2563eb; opacity:.9; width:75%; }
+  /* chunk tiles */
+  .tiles { position: absolute; left: 290px; top: 60px; display: grid; gap: 7px; }
+  .tiles span { display:block; width: 78px; height: 20px; border-radius: 6px; background: linear-gradient(90deg,#3b82f6,#818cf8);
+    box-shadow: 0 6px 14px rgba(59,130,246,.45), 0 1px 0 rgba(255,255,255,.3) inset; }
+  .tiles span:nth-child(2){ opacity:.8; transform: translateX(8px);} .tiles span:nth-child(3){ opacity:.6; transform: translateX(16px);}
+  .tiles small { display:block; margin-left: 20px; font-family: 'DejaVu Sans Mono', monospace; font-size: 10.5px; color: #93c5fd; margin-top: 4px; }
+
+  /* cylinder */
+  .db { position: absolute; left: 140px; top: 40px; width: 140px; height: 190px; }
+  .db .body { position:absolute; top:22px; left:0; width:140px; height:150px;
+    background: linear-gradient(90deg,#4c1d95 0%,#7c3aed 35%,#a78bfa 55%,#6d28d9 80%,#3b0764 100%);
+    border-radius: 0 0 70px 70px / 0 0 22px 22px; box-shadow: 0 0 60px rgba(139,92,246,.5); }
+  .db .ring { position:absolute; left:0; width:140px; height:44px; border-radius:50%; border-bottom:2px solid rgba(255,255,255,.28); }
+  .db .top { position:absolute; top:0; left:0; width:140px; height:44px; border-radius:50%;
+    background: radial-gradient(ellipse at 50% 40%,#ede9fe,#a78bfa 55%,#7c3aed); box-shadow: 0 0 30px rgba(196,181,253,.6); }
+  .db .lab { position:absolute; top:80px; width:100%; text-align:center; font-weight:800; font-size:15px; color:#fff; }
+  .db .lab small { display:block; font-size:9.5px; letter-spacing:1px; opacity:.85; }
+  .orbit { position: absolute; border-radius: 50%; border: 1.5px dashed rgba(196,181,253,.45); }
+  .qbubble { position: absolute; left: 6px; top: 10px; padding: 9px 12px; border-radius: 12px 12px 12px 3px; background: #2563eb; color:#fff; font-size: 12px; font-weight: 600;
+    box-shadow: 0 10px 24px rgba(37,99,235,.5); transform: rotate(-4deg); }
+  .score { position: absolute; right: 10px; top: 150px; padding: 7px 11px; border-radius: 10px; background: #0f172a; border: 1px solid #facc15aa; color: #fde68a; font-size: 12px; font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0,0,0,.5); transform: rotate(3deg); }
+
+  /* answer card */
+  .ans { position: absolute; left: 55px; top: 10px; width: 300px; padding: 14px 15px; border-radius: 16px;
+    background: linear-gradient(180deg,#1e293b,#0f172a); border: 1px solid #334155;
+    box-shadow: 0 30px 50px rgba(0,0,0,.6), 0 0 50px rgba(16,185,129,.25), 0 1px 0 rgba(255,255,255,.08) inset;
+    transform: perspective(900px) rotateY(-14deg) rotateX(6deg); font-size: 12px; line-height: 1.5; color: #e2e8f0; }
+  .ans .lbl { font-size: 10px; font-weight: 800; color: #34d399; letter-spacing: .8px; margin-bottom: 6px; }
+  .ans .src { margin-top: 9px; display: inline-block; font-size: 10px; padding: 4px 8px; border-radius: 6px; background: #0b1120; border: 1px solid #334155; color: #93c5fd; }
+  .shield { position: absolute; left: 318px; top: 112px; width: 70px; height: 78px; display: grid; place-items: center;
+    background: linear-gradient(160deg,#34d399,#059669); clip-path: polygon(50% 0,100% 16%,100% 55%,50% 100%,0 55%,0 16%);
+    filter: drop-shadow(0 10px 20px rgba(16,185,129,.6)); font-size: 30px; color: #fff; font-weight: 900; }
+  .nope { position: absolute; left: 30px; top: 175px; padding: 7px 11px; border-radius: 10px; background: #1f1020; border: 1px solid #f87171aa; color: #fecaca; font-size: 11.5px; font-weight: 600;
+    box-shadow: 0 10px 24px rgba(0,0,0,.5); transform: rotate(-3deg); }
+
+  /* arrows */
+  .arrow { position: absolute; top: 440px; width: 120px; height: 24px; }
+  .a1 { left: 485px; } .a2 { left: 985px; }
+</style>
+</head>
+<body>
+  <div class="head"><small>HOW IT WORKS</small><h2>From PDF to a cited answer in three steps</h2></div>
+
+  <svg class="arrow a1" viewBox="0 0 120 24"><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+    <path d="M4 12 H104" stroke="url(#g1)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/><path d="M100 4 L114 12 L100 20" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="arrow a2" viewBox="0 0 120 24"><defs><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="0"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+    <path d="M4 12 H104" stroke="url(#g2)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/><path d="M100 4 L114 12 L100 20" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+  <!-- 1 -->
+  <div class="col c1">
+    <div class="scene3d"><div class="plat p1"></div></div>
+    <div class="num n1">1</div>
+    <div class="obj">
+      <div class="pdfs">
+        <div class="pdf"><span class="tag">PDF</span><div class="ln h"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div></div>
+        <div class="pdf" style="transform: translateZ(22px) translate(12px,-9px)"><span class="tag">PDF</span><div class="ln h"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln s"></div></div>
+        <div class="pdf" style="transform: translateZ(44px) translate(24px,-18px)"><span class="tag">PDF</span><div class="ln h"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div></div>
+      </div>
+      <div class="tiles"><span></span><span></span><span></span><small>384-d vectors</small></div>
+    </div>
+    <div class="label"><h3>Upload &amp; Index</h3>
+      <p><b>PyMuPDF</b> extracts text page by page,<br>splits it into <b>word-safe chunks</b>, and<br><b>MiniLM</b> turns each chunk into a vector.</p></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="col c2">
+    <div class="scene3d"><div class="plat p2"></div></div>
+    <div class="num n2">2</div>
+    <div class="obj">
+      <div class="orbit" style="left:95px; top:70px; width:230px; height:120px;"></div>
+      <div class="db"><div class="body"></div><div class="ring" style="top:64px"></div><div class="ring" style="top:108px"></div><div class="top"></div><div class="lab">Qdrant<small>VECTOR DB</small></div></div>
+      <div class="qbubble">💬 "Can I carry over leave?"</div>
+      <div class="score">score ≥ 0.30 ✓</div>
+    </div>
+    <div class="label"><h3>Retrieve</h3>
+      <p>The question is embedded and matched<br>with <b>cosine similarity</b> in Qdrant. Weak<br>matches are <b>filtered out</b>.</p></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="col c3">
+    <div class="scene3d"><div class="plat p3"></div></div>
+    <div class="num n3">3</div>
+    <div class="obj">
+      <div class="ans"><div class="lbl">✓ GROUNDED ANSWER</div>Up to <b>5 unused days</b> can be carried into the next leave year with manager approval.<br><span class="src">📄 Northstar_Knowledge_Base.pdf · p. 6</span></div>
+      <div class="shield">✓</div>
+      <div class="nope">✕ No source? → "I don't know"</div>
+    </div>
+    <div class="label"><h3>Answer &amp; Verify</h3>
+      <p>The LLM answers <b>only</b> from the retrieved<br>context. Citations are <b>checked in code</b>,<br>and unsupported answers are refused.</p></div>
+  </div>
+</body>
+</html>

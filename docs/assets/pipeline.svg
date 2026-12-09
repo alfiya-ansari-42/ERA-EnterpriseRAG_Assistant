@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1022"/>
+      <stop offset="1" stop-color="#151236"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .t { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+      .node rect { fill: #0f172a; stroke-width: 1.5; }
+      .title { font-size: 14px; font-weight: 700; fill: #f1f5f9; }
+      .sub { font-size: 11.5px; fill: #94a3b8; }
+      .lane { font-size: 13px; font-weight: 700; letter-spacing: 3px; }
+      .hl { animation: hl 7s linear infinite; }
+      @keyframes hl { 0%,100% { stroke-opacity: .45; } 50% { stroke-opacity: 1; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="470" rx="18" fill="url(#bg)"/>
+
+  <!-- ================= INGESTION LANE ================= -->
+  <text x="40" y="44" class="t lane" fill="#38bdf8">① INGESTION  ·  POST /documents/upload</text>
+  <path id="lane1" d="M115 125 H1085" stroke="#38bdf8" stroke-opacity=".35" stroke-width="2" fill="none" stroke-dasharray="5 7">
+    <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="2.5s" repeatCount="indefinite"/>
+  </path>
+  <g filter="url(#glow)">
+    <circle r="5" fill="#7dd3fc"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#lane1"/></animateMotion></circle>
+    <circle r="5" fill="#7dd3fc"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite"><mpath href="#lane1"/></animateMotion></circle>
+  </g>
+
+
+  <g class="t" text-anchor="middle">
+    <g class="node"><rect x="40"  y="80" width="150" height="90" rx="14" stroke="#38bdf8" class="hl"/>
+      <text x="115" y="116" class="title">📤 Upload</text><text x="115" y="138" class="sub">PDF ≤ 20 MB</text><text x="115" y="155" class="sub">magic-byte check</text></g>
+    <g class="node"><rect x="234" y="80" width="150" height="90" rx="14" stroke="#38bdf8"/>
+      <text x="309" y="116" class="title">📖 Extract</text><text x="309" y="138" class="sub">PyMuPDF</text><text x="309" y="155" class="sub">page-aware text</text></g>
+    <g class="node"><rect x="428" y="80" width="150" height="90" rx="14" stroke="#c084fc"/>
+      <text x="503" y="116" class="title">🗺️ Topics</text><text x="503" y="138" class="sub">LLM summary</text><text x="503" y="155" class="sub">topics + questions</text></g>
+    <g class="node"><rect x="622" y="80" width="150" height="90" rx="14" stroke="#60a5fa"/>
+      <text x="697" y="116" class="title">✂️ Chunk</text><text x="697" y="138" class="sub">1000 chars</text><text x="697" y="155" class="sub">150 overlap · word-safe</text></g>
+    <g class="node"><rect x="816" y="80" width="150" height="90" rx="14" stroke="#818cf8"/>
+      <text x="891" y="116" class="title">🧬 Embed</text><text x="891" y="138" class="sub">MiniLM-L6-v2</text><text x="891" y="155" class="sub">384-dim · normalized</text></g>
+    <g class="node"><rect x="1010" y="80" width="150" height="90" rx="14" stroke="#a78bfa"/>
+      <text x="1085" y="116" class="title">🗄️ Store</text><text x="1085" y="138" class="sub">Qdrant · cosine</text><text x="1085" y="155" class="sub">uuid5 idempotent IDs</text></g>
+  </g>
+
+
+  <!-- divider -->
+  <line x1="40" y1="222" x2="1160" y2="222" stroke="#ffffff" stroke-opacity=".07"/>
+
+  <!-- ================= QUERY LANE ================= -->
+  <text x="40" y="262" class="t lane" fill="#f472b6">② QUESTION ANSWERING  ·  POST /chat/ask</text>
+  <path id="lane2" d="M100 343 H1100" stroke="#f472b6" stroke-opacity=".35" stroke-width="2" fill="none" stroke-dasharray="5 7">
+    <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="2.5s" repeatCount="indefinite"/>
+  </path>
+  <g filter="url(#glow)">
+    <circle r="5" fill="#f9a8d4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#lane2"/></animateMotion></circle>
+    <circle r="5" fill="#f9a8d4"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite"><mpath href="#lane2"/></animateMotion></circle>
+  </g>
+
+
+  <g class="t" text-anchor="middle">
+    <g class="node"><rect x="40"  y="298" width="125" height="90" rx="14" stroke="#f472b6" class="hl"/>
+      <text x="102" y="334" class="title">💬 Ask</text><text x="102" y="356" class="sub">question</text><text x="102" y="373" class="sub">top_k 1–20</text></g>
+    <g class="node"><rect x="201" y="298" width="125" height="90" rx="14" stroke="#818cf8"/>
+      <text x="263" y="334" class="title">🧬 Embed</text><text x="263" y="356" class="sub">same model</text><text x="263" y="373" class="sub">as documents</text></g>
+    <g class="node"><rect x="362" y="298" width="125" height="90" rx="14" stroke="#a78bfa"/>
+      <text x="424" y="334" class="title">🔎 Search</text><text x="424" y="356" class="sub">Qdrant top-K</text><text x="424" y="373" class="sub">cosine similarity</text></g>
+    <g class="node"><rect x="523" y="298" width="125" height="90" rx="14" stroke="#facc15"/>
+      <text x="585" y="334" class="title">🧹 Filter</text><text x="585" y="356" class="sub">score ≥ 0.30</text><text x="585" y="373" class="sub">drop weak chunks</text></g>
+    <g class="node"><rect x="684" y="298" width="125" height="90" rx="14" stroke="#e879f9"/>
+      <text x="746" y="334" class="title">🤖 Generate</text><text x="746" y="356" class="sub">S1…Sn context</text><text x="746" y="373" class="sub">strict JSON schema</text></g>
+    <g class="node"><rect x="845" y="298" width="125" height="90" rx="14" stroke="#34d399"/>
+      <text x="907" y="334" class="title">🛡️ Verify</text><text x="907" y="356" class="sub">source IDs real?</text><text x="907" y="373" class="sub">answerable?</text></g>
+    <g class="node"><rect x="1006" y="298" width="154" height="90" rx="14" stroke="#f472b6"/>
+      <text x="1083" y="334" class="title">✅ Answer</text><text x="1083" y="356" class="sub">file + page citations</text><text x="1083" y="373" class="sub">3 follow-up questions</text></g>
+  </g>
+
+
+  <text x="600" y="440" text-anchor="middle" class="t" font-size="12.5" fill="#64748b">Unsupported or unverifiable answers are refused, so the assistant says "I don't know" instead of guessing.</text>
+</svg>
